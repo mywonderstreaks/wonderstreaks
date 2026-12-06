@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pay • Wonder Streaks Ladies Salon</title>
+  <style>
+    :root {
+      --primary: #ad1457;
+      --primary-dark: #880e4f;
+      --accent: #fce4ec;
+      --bg: #faf6f8;
+      --text: #1f1f1f;
+      --muted: #666666;
+      --border: #e2d8dd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #fdf2f6 0%, #f5eef2 100%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(136, 14, 79, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(173, 20, 87, 0.12);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 24px 20px 20px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .form-body {
+      padding: 24px 20px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix {
+      position: absolute;
+      left: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input.with-prefix {
+      padding-left: 48px;
+    }
+
+    input.with-rupee {
+      padding-left: 32px;
+      font-weight: 600;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(173, 20, 87, 0.12);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 4px 14px rgba(173, 20, 87, 0.28);
+      transition: transform 0.1s, opacity 0.2s;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .upi-apps {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .app-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f4f1f3;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Fallback Screen */
+    #fallbackBox {
+      display: none;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .check-circle {
+      width: 52px;
+      height: 52px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 12px;
+    }
+
+    #fallbackBox h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    #fallbackBox p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .reset-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--primary);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 12px 16px 16px;
+      font-size: 11px;
+      color: #888;
+      border-top: 1px solid #f3ecef;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="badge">Express Checkout</div>
+    <h1>Wonder Streaks Ladies Salon</h1>
+    <p>Marathahalli • Women-Only Beauty Studio</p>
+  </div>
+
+  <div class="form-body">
+    <!-- Step 1: Client Details Form -->
+    <form id="payForm">
+      <div class="field">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Mobile Number</label>
+        <div class="input-wrap">
+          <span class="prefix">+91</span>
+          <input type="tel" id="phone" class="with-prefix" placeholder="98765 43210" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="amount">Bill Amount (Optional)</label>
+        <div class="input-wrap">
+          <span class="prefix">₹</span>
+          <input type="number" id="amount" class="with-rupee" placeholder="0" inputmode="decimal" min="1" step="any">
+        </div>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">Proceed to Pay via UPI</button>
+
+      <div class="upi-apps">
+        <span class="app-pill">Paytm</span>
+        <span class="app-pill">GPay</span>
+        <span class="app-pill">PhonePe</span>
+        <span class="app-pill">BHIM</span>
+      </div>
+    </form>
+
+    <!-- Step 2: Direct Tap Fallback Screen -->
+    <div id="fallbackBox">
+      <div class="check-circle">✓</div>
+      <h3>Details Saved!</h3>
+      <p id="summaryText">Tap the button below if your UPI app did not open automatically.</p>
+      <a id="manualPayLink" href="#" class="btn">Open Paytm / UPI App</a>
+      <button type="button" class="reset-link" onclick="resetForm()">Edit Details</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    100% Secure Direct Bank UPI Transfer • Behind Kalamandir
+  </div>
+</div>
+
+<script>
+  // ====== REPLACE THESE 2 VALUES ======
+  const UPI_ID = "paytmqr62msb0@ptys"; // Use Paytm for Business / Merchant UPI ID
+  const WEB3FORMS_ACCESS_KEY = "0e71ab13-e14f-411f-a601-31c4baea393c";
+  // ====================================
+
+  const PAYEE_NAME = "Wonder Streaks Ladies Salon";
+  const form = document.getElementById("payForm");
+  const fallbackBox = document.getElementById("fallbackBox");
+  const submitBtn = document.getElementById("submitBtn");
+  const manualPayLink = document.getElementById("manualPayLink");
+  const summaryText = document.getElementById("summaryText");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const amount = document.getElementById("amount").value.trim();
+
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Connecting to UPI...";
+
+    // 1. Send customer info to email via verified Web3Forms API endpoint
+    try {
+      await fetch("https://web3forms.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Salon Checkout: ${name} (${phone})` + (amount ? ` - ₹${amount}` : ""),
+          from_name: "Wonder Streaks Checkout",
+          Client_Name: name,
+          Mobile_Number: "+91 " + phone,
+          Bill_Amount: amount ? "₹" + amount : "Entered in UPI App"
+        })
+      });
+    } catch (err) {
+      console.error("Log error:", err);
+    }
+
+    // 2. Construct standard NPCI UPI intent URI
+    const note = encodeURIComponent(`${name} - ${phone}`);
+    let upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&tn=${note}&cu=INR`;
+
+    if (amount && Number(amount) > 0) {
+      upiUrl += `&am=${encodeURIComponent(Number(amount).toFixed(2))}`;
+    }
+
+    // 3. Configure fallback screen and trigger UPI app
+    manualPayLink.href = upiUrl;
+    summaryText.innerText = amount
+      ? `Paying ₹${amount} for ${name} (+91 ${phone}). Tap below if your payment app didn't open.`
+      : `Paying for ${name} (+91 ${phone}). Tap below if your payment app didn't open.`;
+
+    form.style.display = "none";
+    fallbackBox.style.display = "block";
+
+    window.location.href = upiUrl;
+  });
+
+  function resetForm() {
+    fallbackBox.style.display = "none";
+    form.style.display = "block";
+    submitBtn.disabled = false;
+    submitBtn.innerText = "Proceed to Pay via UPI";
+  }
+</script>
+
+</body>
+</html>
